@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15
+    container_name: penn_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: penn
+      POSTGRES_PASSWORD: xeyal2103@
+      POSTGRES_DB: penn
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
