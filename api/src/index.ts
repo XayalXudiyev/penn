@@ -22,6 +22,9 @@ app.use(morgan('dev'));
 app.use(cors());
 app.use(express.json());
 
+const swaggerServerUrl =
+  process.env.API_PUBLIC_URL || "";
+
 const swaggerOptions = {
   definition: {
     openapi: '3.0.0',
@@ -32,7 +35,7 @@ const swaggerOptions = {
     },
     servers: [
       {
-        url: `http://localhost:${port}`,
+        url: swaggerServerUrl,
       },
     ],
   },
